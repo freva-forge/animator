@@ -1,0 +1,34 @@
+name: 🤖 Use a bot command
+description: Ask freva-forge's bot to rerender, update the environment, or check this tool.
+title: "@freva-forge-admin, please run a bot command"
+body:
+  - type: markdown
+    attributes:
+      value: |
+        The bot works for this tool's maintainers and freva-forge's reviewers.
+        Pick a command and submit; it answers here within a few minutes.
+
+        | Command | What the bot does |
+        |---|---|
+        | **rerender** | Brings the files that follow [the template](https://github.com/freva-forge/tool-template) (CI, issue forms, pre-commit, licence) up to date, as a pull request. Your code, manifest and environment are never touched. |
+        | **update** | Rerenders, and updates `pixi.lock` to the newest packages `pixi.toml` allows. The pull request lists every package that changed. |
+        | **check** | Checks the manifest and runs the tests on freva-forge's sample data; the result comes as a comment. Changes nothing. |
+
+        You can also ask in any comment, for instance on a pull request:
+        `@freva-forge-admin, please rerender`. There the bot pushes to the
+        pull request's branch (not to forks).
+  - type: dropdown
+    id: command
+    attributes:
+      label: Command
+      options:
+        - rerender
+        - update
+        - check
+    validations:
+      required: true
+  - type: textarea
+    id: why
+    attributes:
+      label: Why (optional)
+      description: A note for the other maintainers, e.g. "the new template CI".
