@@ -1,0 +1,48 @@
+# Checks and tests the tool on every push and pull request; on a tag,
+# also that the tag is the manifest's version. From freva-forge's template:
+# `copier update` brings changes, don't edit it here.
+name: CI
+
+on:
+  push:
+    branches: [main]
+    tags: ["v*"]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    name: Check and test
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: prefix-dev/setup-pixi@v0.11.3
+        with:
+          locked: true
+          environments: default test
+
+      - name: Check the manifest and what it points at
+        run: pixi run -e test check
+
+      - name: Fetch the sample data
+        run: pixi run sample-data
+
+      - name: Run the tests
+        run: pixi run -e test test
+
+      - name: The tag is the manifest's version
+        if: startsWith(github.ref, 'refs/tags/')
+        env:
+          TAG: ${{ github.ref_name }}
+        run: |
+          python3 - <<'PY'
+          import os, sys, tomllib
+          version = tomllib.load(open("freva-tool.toml", "rb"))["version"]
+          tag = os.environ["TAG"]
+          if tag.removeprefix("v") != version:
+              sys.exit(f"The tag {tag} isn't the manifest's version {version}.")
+          PY

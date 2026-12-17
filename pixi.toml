@@ -1,0 +1,45 @@
+# The animator's environments. `default` is what it runs in on a Freva
+# server; `test` adds what the tests need.
+[workspace]
+name = "animator"
+channels = ["conda-forge"]
+platforms = ["linux-64", "linux-aarch64", "osx-arm64"]
+
+[dependencies]
+python = "3.13.*"
+xarray = "*"
+dask = "*"
+netcdf4 = "*"
+h5netcdf = "*"
+zarr = ">=3"
+cftime = "*"
+matplotlib-base = "*"
+pillow = "*"
+ffmpeg = "*"
+cartopy = "*"
+# Natural Earth coastlines in the environment: jobs don't download
+cartopy_offlinedata = "*"
+pint-xarray = "*"
+cf_xarray = "*"
+healpix-geo = "*"
+# unstructured grids to HEALPix; ESMF computes the weights
+grid-doctor = ">=2612"
+esmpy = "*"
+
+[tasks]
+# The shared sample data of freva-forge, into ./sample-data
+sample-data = "test -d sample-data || git clone --depth 1 https://github.com/freva-forge/sample-data"
+
+[feature.test.dependencies]
+pytest = "*"
+
+[feature.test.pypi-dependencies]
+# freva-tool isn't on PyPI yet (freva-forge is a prototype): from git
+freva-tool = { git = "https://github.com/freva-org/freva-nextgen.git", branch = "refactor", subdirectory = "freva-tool" }
+
+[feature.test.tasks]
+check = "freva-tool check --strict"
+test = { cmd = "pytest -q tests", depends-on = ["sample-data"] }
+
+[environments]
+test = ["test"]

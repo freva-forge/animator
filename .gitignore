@@ -1,0 +1,8 @@
+# pixi's environments (pixi.lock is kept)
+.pixi/
+# local runs of `freva-tool try`, and the sample data
+freva-runs/
+sample-data/
+__pycache__/
+*.pyc
+.pytest_cache/

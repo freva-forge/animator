@@ -1,0 +1,181 @@
+# The animator: animations of a variable on a map, as gif or mp4.
+name = "animator"
+version = "1.0.0"
+title = "Animator"
+summary = "Animates a variable on a map (gif or mp4), on lon/lat, curvilinear, HEALPix and unstructured grids."
+description = """
+Makes an animation of one variable over time, drawn on a map in the
+projection you choose, with coastlines and a colour bar. Regular lon/lat,
+curvilinear (e.g. rotated pole) and HEALPix grids are drawn as they are;
+unstructured grids (ICON and the like) are remapped to HEALPix with
+grid-doctor first, and any grid can be if you ask (regrid_to_healpix).
+The time axis can be cut (start, end) and averaged (time_mean), the
+values converted (output_unit).
+"""
+authors = ["Martin Bergemann <bergemann@dkrz.de>"]
+error_hint = "Open an issue at https://github.com/freva-forge/animator/issues"
+
+[run]
+command = ["python", "src/run.py"]
+environment = { pixi = "default" }
+
+[run.resources]
+cpus = 4
+mem = "16G"
+time = "02:00:00"
+
+# --- the data: one search -------------------------------------------------
+
+[parameters.variable]
+type = "databrowser"
+search_result = "input_files"
+mandatory = true
+help = "The variable to animate."
+
+[parameters.project]
+type = "databrowser"
+search_result = "input_files"
+help = "Project, e.g. cmip6, cordex, nextgems."
+
+[parameters.product]
+type = "databrowser"
+search_result = "input_files"
+help = "Product."
+
+[parameters.experiment]
+type = "databrowser"
+search_result = "input_files"
+help = "Experiment, e.g. historical, ssp585."
+
+[parameters.institute]
+type = "databrowser"
+search_result = "input_files"
+help = "Institute."
+
+[parameters.model]
+type = "databrowser"
+search_result = "input_files"
+help = "Model."
+
+[parameters.time_frequency]
+type = "databrowser"
+search_result = "input_files"
+help = "Time frequency, e.g. mon, day, 1hr."
+
+[parameters.ensemble]
+type = "databrowser"
+search_result = "input_files"
+help = "Ensemble member, e.g. r1i1p1f1."
+
+# --- time -----------------------------------------------------------------
+
+[parameters.start]
+type = "datetime"
+help = "The first time step to show; default: the data's first."
+
+[parameters.end]
+type = "datetime"
+help = "The last time step to show; default: the data's last."
+
+[parameters.time_mean]
+type = "string"
+help = "Average over periods first: a frequency like 1D, 6h, MS (months), QS-DEC (seasons), YS (years), or all (one frame). Default: every time step."
+
+[parameters.time_method]
+type = "string"
+choices = ["mean", "min", "max", "sum"]
+default = "mean"
+help = "What time_mean computes over each period."
+
+# --- what to draw ----------------------------------------------------------
+
+[parameters.lonlatbox]
+type = "string"
+help = "A region: west,east,south,north in degrees, e.g. -30,40,30,72 for Europe. Default: the globe."
+
+[parameters.output_unit]
+type = "string"
+help = "Convert to this unit first, e.g. degC or mm/h. Default: the data's own."
+
+[parameters.vmin]
+type = "float"
+help = "The lowest colour value. Default: the data's 1st decile."
+
+[parameters.vmax]
+type = "float"
+help = "The highest colour value. Default: the data's 9th decile."
+
+[parameters.regrid_to_healpix]
+type = "bool"
+default = false
+help = "Remap any grid to HEALPix with grid-doctor first (unstructured grids always are)."
+
+[parameters.healpix_level]
+type = "integer"
+help = "HEALPix level of a remapping (0 to 15). Default: from the data's resolution."
+
+# --- the look --------------------------------------------------------------
+
+[parameters.projection]
+type = "string"
+choices = ["PlateCarree", "Robinson", "EqualEarth", "Mollweide", "Orthographic", "NearsidePerspective", "Mercator", "Miller", "LambertConformal", "NorthPolarStereo", "SouthPolarStereo", "InterruptedGoodeHomolosine"]
+default = "PlateCarree"
+help = "The map projection."
+
+[parameters.central_longitude]
+type = "float"
+default = 0.0
+help = "The projection's central longitude."
+
+[parameters.central_latitude]
+type = "float"
+default = 0.0
+help = "The projection's central latitude (where the projection has one, e.g. Orthographic)."
+
+[parameters.cmap]
+type = "string"
+default = "RdYlBu_r"
+help = "A matplotlib colour map, e.g. viridis, RdBu_r, Blues."
+
+[parameters.linecolor]
+type = "string"
+default = "k"
+help = "The colour of the coastlines."
+
+[parameters.title]
+type = "string"
+default = ""
+help = "The title; default: the variable's name with model and experiment. The time is added below."
+
+[parameters.cbar_label]
+type = "string"
+default = ""
+help = "The colour bar's label; default: the variable's name and unit."
+
+[parameters.width]
+type = "integer"
+default = 1360
+help = "Width in pixels (200 to 4096)."
+
+[parameters.height]
+type = "integer"
+default = 900
+help = "Height in pixels (200 to 4096)."
+
+# --- the animation ---------------------------------------------------------
+
+[parameters.format]
+type = "string"
+choices = ["mp4", "gif"]
+default = "mp4"
+help = "mp4 (small, for videos and slides) or gif (plays anywhere)."
+
+[parameters.fps]
+type = "integer"
+default = 5
+help = "Frames per second."
+
+[parameters.max_frames]
+type = "integer"
+default = 1000
+help = "Stop before making more frames than this (use time_mean or start/end)."

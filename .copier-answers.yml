@@ -1,0 +1,12 @@
+# Changes here will be overwritten by Copier; NEVER EDIT MANUALLY
+_commit: 6a9f942
+_src_path: gh:freva-forge/tool-template
+author_email: bergemann@dkrz.de
+author_name: Martin Bergemann
+license: mit
+maintainers: antarcticrainforest
+python_version: '3.13'
+summary: Animates a variable on a map (gif or mp4), on lon/lat, curvilinear, HEALPix
+    and unstructured grids.
+title: Animator
+tool_name: animator
