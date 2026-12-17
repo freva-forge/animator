@@ -1,0 +1,44 @@
+# "@freva-forge-admin, please rerender | update | check" in an issue or a
+# comment here: passes the request on to freva-forge/staged-tools, which
+# checks who asked and does the work. This only rings the bell; it can't
+# change anything. From freva-forge's template: `copier update` brings
+# changes, don't edit it here.
+name: Bot
+
+on:
+  issues:
+    types: [opened]
+  issue_comment:
+    types: [created]
+
+permissions: {}
+
+jobs:
+  ask:
+    name: Ask the bot
+    if: >-
+      github.event.sender.type == 'User' && contains(
+        github.event_name == 'issue_comment' && github.event.comment.body
+        || format('{0} {1}', github.event.issue.title, github.event.issue.body),
+        '@freva-forge-admin')
+    runs-on: ubuntu-latest
+    steps:
+      - name: The dispatch token
+        id: dispatch
+        uses: actions/create-github-app-token@v3
+        with:
+          app-id: ${{ vars.FORGE_DISPATCH_APP_ID }}
+          private-key: ${{ secrets.FORGE_DISPATCH_PRIVATE_KEY }}
+          owner: ${{ github.repository_owner }}
+          repositories: staged-tools
+
+      - name: Pass it on
+        env:
+          GH_TOKEN: ${{ steps.dispatch.outputs.token }}
+          FORGE: ${{ github.repository_owner }}/staged-tools
+          REPO: ${{ github.event.repository.name }}
+          ISSUE: ${{ github.event.issue.number }}
+          COMMENT: ${{ github.event.comment.id || 0 }}
+        run: |
+          gh workflow run command.yml -R "$FORGE" \
+            -f repo="$REPO" -f issue="$ISSUE" -f comment="$COMMENT"

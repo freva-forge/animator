@@ -1,0 +1,36 @@
+name: 💡 An idea
+description: A new feature for a tool, a tool you'd like to see, or a thought about freva-forge.
+labels: ["idea"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        We'd love to hear it! ✨ freva-forge is still being planned, so ideas shape it now.
+  - type: dropdown
+    id: kind
+    attributes:
+      label: What's it about?
+      options:
+        - A feature for this tool
+        - A new tool I'd like to see (or build)
+        - freva-forge itself (the process, the template, the docs)
+    validations:
+      required: true
+  - type: textarea
+    id: idea
+    attributes:
+      label: The idea
+      description: What would it do, and what would you use it for?
+    validations:
+      required: true
+  - type: textarea
+    id: data
+    attributes:
+      label: Data
+      description: For a tool, which data would it work on (projects, variables, grids such as HEALPix)?
+  - type: checkboxes
+    id: help
+    attributes:
+      label: Helping out
+      options:
+        - label: I'd like to help build it 🛠️

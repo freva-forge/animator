@@ -1,0 +1,48 @@
+name: 🐛 Something doesn't work
+description: A tool fails, gives wrong results, or behaves oddly.
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for taking the time to report this! 🙏
+        Found a security problem? Please don't report it here, see [SECURITY.md](https://github.com/freva-forge/.github/blob/main/SECURITY.md).
+  - type: input
+    id: tool
+    attributes:
+      label: Tool and version
+      description: "`freva-client tool show <tool>` shows the version."
+      placeholder: animator 1.0.0
+    validations:
+      required: true
+  - type: input
+    id: run
+    attributes:
+      label: Run id
+      description: "From `freva-client tool history`. If you can, make the run public or share it with a maintainer: `freva-client tool edit <run> --flag public`."
+      placeholder: 4f0c2b9e7a1d3c55
+  - type: input
+    id: server
+    attributes:
+      label: Freva server
+      description: Where you ran it.
+      placeholder: freva.dkrz.de
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened
+      description: What you did, what you expected, and what happened instead.
+    validations:
+      required: true
+  - type: textarea
+    id: output
+    attributes:
+      label: Output
+      description: "The run's output (`freva-client tool output <run>`), or the part with the error."
+      render: text
+  - type: textarea
+    id: config
+    attributes:
+      label: Parameters
+      description: "The run's parameters (`freva-client tool config <run> --run`)."
+      render: toml

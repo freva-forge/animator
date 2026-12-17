@@ -1,0 +1,8 @@
+blank_issues_enabled: true
+contact_links:
+  - name: 📖 Writing a tool
+    url: https://freva-nextgen.readthedocs.io/en/latest/tools/writing/
+    about: The manifest, the job input, results.
+  - name: 🖥️ A problem with Freva itself (server, client, logins)
+    url: https://github.com/freva-org/freva-nextgen/issues
+    about: Issues with Freva rather than a tool go to freva-nextgen.
