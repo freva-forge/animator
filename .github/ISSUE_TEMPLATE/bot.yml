@@ -17,6 +17,10 @@ body:
         You can also ask in any comment, for instance on a pull request:
         `@freva-forge-admin, please rerender`. There the bot pushes to the
         pull request's branch (not to forks).
+
+        In a pull request the bot opened, `@freva-forge-admin, please automerge`
+        merges it once its CI is green (only if it changes nothing but the
+        template's files and `pixi.lock`): your request stands in for the review.
   - type: dropdown
     id: command
     attributes:
