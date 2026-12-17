@@ -11,6 +11,7 @@ body:
         | Command | What the bot does |
         |---|---|
         | **rerender** | Brings the files that follow [the template](https://github.com/freva-forge/tool-template) (CI, issue forms, pre-commit, licence) up to date, as a pull request. Your code, manifest and environment are never touched. |
+        | **rerender and automerge** | The same, and the bot merges that pull request as soon as its CI is green. The template's changes were reviewed in the template already. |
         | **update** | Rerenders, and updates `pixi.lock` to the newest packages `pixi.toml` allows. The pull request lists every package that changed. |
         | **check** | Checks the manifest and runs the tests on freva-forge's sample data; the result comes as a comment. Changes nothing. |
 
@@ -21,12 +22,14 @@ body:
         In a pull request the bot opened, `@freva-forge-admin, please automerge`
         merges it once its CI is green (only if it changes nothing but the
         template's files and `pixi.lock`): your request stands in for the review.
+        An update is never merged without you: look at the package list first.
   - type: dropdown
     id: command
     attributes:
       label: Command
       options:
         - rerender
+        - rerender and automerge
         - update
         - check
     validations:
